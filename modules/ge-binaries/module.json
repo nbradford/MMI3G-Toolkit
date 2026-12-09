@@ -1,6 +1,6 @@
 {
     "name": "ge-binaries",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Copies the unit's Google Earth (GEMMI) files, libembeddedearth.so, gemmi_final and drivers.ini, to the card with their cksum, so the google-earth patch offsets can be checked against this firmware's build before anything is deployed. Runs ge_probe.sh too if it is on the card. Read only on the unit.",
     "author": "nbradford",
     "status": "alpha",

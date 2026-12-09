@@ -12,7 +12,7 @@
 SDPATH="${1:-${0%/*}/..}"
 
 GEMMI_DIRS="/mnt/nav/gemmi /mnt/efs-system/gemmi"
-GEMMI_FILES="libembeddedearth.so libembeddedearth.so.orig gemmi_final libmessaging.so drivers.ini run_gemmi.sh"
+GEMMI_FILES="libembeddedearth.so libembeddedearth.so.orig gemmi_final libmessaging.so libthirdparty_icu_3_5.so mapStylesWrite drivers.ini run_gemmi.sh"
 TRAIN_FILE=/dev/shmem/sw_trainname.txt
 PROBE_SCRIPT="${0%/*}/ge_probe.sh"
 
@@ -70,7 +70,7 @@ grab_gemmi_dir() {
         return 0
     fi
     echo "--- $1"
-    ls -la "$1" 2>&1
+    ls -la "$1" "$1/models" "$1/res" 2>&1
     _volume="${1%/gemmi}"
     _card_dir="${GRAB_DIR}/${_volume##*/}"
     mkdir "${_card_dir}" 2>/dev/null
