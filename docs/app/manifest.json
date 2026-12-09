@@ -440,7 +440,7 @@
         },
         "ge-proxy-restart": {
             "status": "alpha",
-            "description": "Restarts the google-earth on-car proxy once kh.google.com resolves, so a proxy started before the internet was up looks the tile server up again. Changes no files on the unit.",
+            "description": "Restarts the google-earth on-car proxy once kh.google.com resolves, so a proxy started before the internet was up looks the tile server up again. If the card carries gemmi/dbRoot_custom.bin, it first replaces the unit's copy (kept as .bak).",
             "standalone": true,
             "run_script": "ge_proxy_restart.sh",
             "artifact": null,
@@ -459,11 +459,11 @@
             "files": [
                 {
                     "path": "module.json",
-                    "size": 829
+                    "size": 952
                 },
                 {
                     "path": "scripts/ge_proxy_restart.sh",
-                    "size": 2533
+                    "size": 3823
                 }
             ]
         },

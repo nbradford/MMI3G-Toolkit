@@ -1,7 +1,7 @@
 {
     "name": "ge-proxy-restart",
-    "version": "0.1.0",
-    "description": "Restarts the google-earth on-car proxy once kh.google.com resolves, so a proxy started before the internet was up looks the tile server up again. Changes no files on the unit.",
+    "version": "0.2.0",
+    "description": "Restarts the google-earth on-car proxy once kh.google.com resolves, so a proxy started before the internet was up looks the tile server up again. If the card carries gemmi/dbRoot_custom.bin, it first replaces the unit's copy (kept as .bak).",
     "author": "nbradford",
     "status": "alpha",
     "compatible": ["MMI3G+", "RNS-850"],
@@ -10,7 +10,7 @@
     "exit_code_reports_failure": true,
     "installs_to_flash": false,
     "scripts": [
-        "ge_proxy_restart.sh - wait up to 3 minutes for kh.google.com to resolve, restart gemmi_proxy, and write var/ge-proxy-restart.log with the proxy's new log"
+        "ge_proxy_restart.sh - install gemmi/dbRoot_custom.bin from the card if present, wait up to 3 minutes for kh.google.com to resolve, restart gemmi_proxy, and write var/ge-proxy-restart.log with the proxy's new log"
     ],
     "notes": "gemmi_final is left running: run_gemmi.sh reformats the img-cache partition after 5 restarts. Reopen Google Earth after the card shows DONE."
 }
