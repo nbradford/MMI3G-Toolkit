@@ -124,6 +124,7 @@ echo ""
 # Changes outside engdefs/scripts are not undone here: each needs its own
 # backup or card.
 echo "--- Not undone here (each has its own way back) ---"
+echo "  ge-proxy-autostart: build its card with an empty ge-proxy-autostart/REMOVE file, which removes the watcher and its run_gemmi.sh lines"
 echo "  gem-activator: the GEM stays enabled: run gem_disable.sh first (GEM or the gem-activator card) if you want it off"
 echo "  google-earth-gemmi-wrappers: Use build_sd.py --uninstall to remove /mnt/efs-system/scripts/GEMMI/, or delete that script directory manually."
 echo "  google-earth-p0824-deploy: Use build_sd.py --uninstall to remove helper scripts only. Use google-earth-p0824-restore to revert /mnt/nav/gemmi."

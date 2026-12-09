@@ -16,6 +16,7 @@ GEMMI_FILES="libembeddedearth.so libembeddedearth.so.orig gemmi_final libmessagi
 TRAIN_FILE=/dev/shmem/sw_trainname.txt
 PROBE_SCRIPT="${0%/*}/ge_probe.sh"
 PROXY_LOG=/mnt/img-cache/gemmi/proxy.log
+WATCH_LOG=/mnt/img-cache/gemmi/proxy_watch.log
 
 : "${MMI_COMMAND_BUDGET:=20}"
 : "${LARGE_COPY_BUDGET:=180}"
@@ -93,6 +94,8 @@ record_gemmi_state() {
     run_bounded "${MMI_COMMAND_BUDGET}" pidin -F "%a %N" 2>&1 | grep -i gemmi
     echo "--- proxy log"
     cat "${PROXY_LOG}" 2>&1
+    echo "--- proxy watch log"
+    cat "${WATCH_LOG}" 2>&1
 }
 
 make_grab_dir() {

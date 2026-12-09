@@ -430,11 +430,49 @@
             "files": [
                 {
                     "path": "module.json",
-                    "size": 1160
+                    "size": 1177
                 },
                 {
                     "path": "scripts/ge_binaries.sh",
-                    "size": 4392
+                    "size": 4498
+                }
+            ]
+        },
+        "ge-proxy-autostart": {
+            "status": "alpha",
+            "description": "Makes the google-earth on-car proxy restart by itself once kh.google.com resolves after start-up, so Google Earth gets tiles without running ge-proxy-restart after every boot.",
+            "standalone": true,
+            "run_script": "ge_proxy_autostart.sh",
+            "artifact": null,
+            "payload_dirs": [
+                {
+                    "source": "payload",
+                    "target": "ge-proxy-autostart"
+                }
+            ],
+            "release_zip": null,
+            "release_assets": null,
+            "web_build": true,
+            "prebuilt_zip": null,
+            "script_dir": "/scripts/ge-proxy-autostart",
+            "installs_to_flash": false,
+            "exit_code_reports_failure": true,
+            "compatible": [
+                "MMI3G+",
+                "RNS-850"
+            ],
+            "files": [
+                {
+                    "path": "module.json",
+                    "size": 1337
+                },
+                {
+                    "path": "payload/gemmi_proxy_watch.sh",
+                    "size": 1329
+                },
+                {
+                    "path": "scripts/ge_proxy_autostart.sh",
+                    "size": 3588
                 }
             ]
         },
