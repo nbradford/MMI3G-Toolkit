@@ -430,11 +430,11 @@
             "files": [
                 {
                     "path": "module.json",
-                    "size": 1093
+                    "size": 1132
                 },
                 {
                     "path": "scripts/ge_binaries.sh",
-                    "size": 4140
+                    "size": 4397
                 }
             ]
         },

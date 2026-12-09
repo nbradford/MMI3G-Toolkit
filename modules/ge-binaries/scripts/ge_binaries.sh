@@ -15,6 +15,7 @@ GEMMI_DIRS="/mnt/nav/gemmi /mnt/efs-system/gemmi"
 GEMMI_FILES="libembeddedearth.so libembeddedearth.so.orig gemmi_final libmessaging.so libthirdparty_icu_3_5.so mapStylesWrite drivers.ini run_gemmi.sh"
 TRAIN_FILE=/dev/shmem/sw_trainname.txt
 PROBE_SCRIPT="${0%/*}/ge_probe.sh"
+PROXY_LOG=/mnt/img-cache/gemmi/proxy.log
 
 : "${MMI_COMMAND_BUDGET:=20}"
 : "${LARGE_COPY_BUDGET:=180}"
@@ -87,6 +88,13 @@ record_network() {
     cat /etc/resolv.conf 2>&1
 }
 
+record_gemmi_state() {
+    echo "--- gemmi processes"
+    run_bounded "${MMI_COMMAND_BUDGET}" pidin -F "%a %N" 2>&1 | grep -i gemmi
+    echo "--- proxy log"
+    tail -40 "${PROXY_LOG}" 2>&1
+}
+
 make_grab_dir() {
     STAMP=$(date +%Y%m%d-%H%M%S 2>/dev/null)
     [ -n "${STAMP}" ] || STAMP=now
@@ -105,6 +113,7 @@ write_report() {
         grab_gemmi_dir "${gemmi_dir}"
     done
     record_network
+    record_gemmi_state
     if [ "${FAILURES}" -eq 0 ]; then
         echo "RESULT: OK"
     else

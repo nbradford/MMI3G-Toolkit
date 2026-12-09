@@ -33,6 +33,7 @@ class GeBinariesTests(unittest.TestCase):
             (nav / name).write_bytes(b'\x7fELF ' + name.encode())
         (self.unit / 'sw_trainname.txt').write_text('HN+_US_AU3G_P0925   \n')
         self.write_tool('mkdir', 'case "$1" in -p) echo "mkdir: -p fails on the unit card" >&2; exit 1;; esac; exec /bin/mkdir "$@"')
+        self.write_tool('pidin', 'echo "123 /mnt/nav/gemmi/gemmi_proxy"; echo "456 /usr/bin/other"')
         for tool in ('ifconfig', 'route'):
             self.write_tool(tool, f'echo {tool} output')
         text = SOURCE.read_text()
@@ -71,6 +72,8 @@ class GeBinariesTests(unittest.TestCase):
         self.assertIn('train: HN+_US_AU3G_P0925   \n', report)
         self.assertIn(f'absent: {self.unit}{EFS_GEMMI}\n', report)
         self.assertIn('ifconfig output\n', report)
+        self.assertIn('123 /mnt/nav/gemmi/gemmi_proxy\n', report)
+        self.assertNotIn('/usr/bin/other', report)
         self.assertTrue(report.endswith('RESULT: OK\n'), report)
 
     def test_a_copy_that_differs_fails_the_run(self):
