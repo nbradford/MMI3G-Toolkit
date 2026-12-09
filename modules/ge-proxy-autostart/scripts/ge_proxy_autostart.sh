@@ -21,6 +21,7 @@ WATCH_LOG=/mnt/img-cache/gemmi/proxy_watch.log
 NAV_DEVICE=/dev/hd0t77
 NAV_MOUNT=/mnt/nav
 HOOK_MARK="ge-proxy-autostart"
+: "${WATCH_SHELL:=/bin/sh}"
 
 # "<cksum> <bytes>" of a file.
 sum_of() {
@@ -33,7 +34,7 @@ has_hook() {
 
 hook_lines() {
     echo "# ${HOOK_MARK}: restart gemmi_proxy once DNS works"
-    echo "ksh ${WATCHER} > ${WATCH_LOG} 2>&1 & # ${HOOK_MARK}"
+    echo "${WATCH_SHELL} ${WATCHER} > ${WATCH_LOG} 2>&1 & # ${HOOK_MARK}"
 }
 
 install_watcher() {
@@ -66,7 +67,7 @@ install() {
     [ -f "${CARD_DIR}/gemmi_proxy_watch.sh" ] || { echo "RESULT: FAILED (the card has no gemmi_proxy_watch.sh)"; return; }
     install_watcher || { echo "RESULT: FAILED (watcher copy incomplete; run_gemmi.sh left as it was)"; return; }
     add_hook || { echo "RESULT: FAILED (run_gemmi.sh not changed)"; return; }
-    ksh "${WATCHER}" > "${WATCH_LOG}" 2>&1 &
+    "${WATCH_SHELL}" "${WATCHER}" > "${WATCH_LOG}" 2>&1 &
     echo "watcher started for the running proxy"
     echo "RESULT: OK"
 }

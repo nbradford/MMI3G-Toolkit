@@ -468,11 +468,11 @@
                 },
                 {
                     "path": "payload/gemmi_proxy_watch.sh",
-                    "size": 1329
+                    "size": 1393
                 },
                 {
                     "path": "scripts/ge_proxy_autostart.sh",
-                    "size": 3588
+                    "size": 3640
                 }
             ]
         },

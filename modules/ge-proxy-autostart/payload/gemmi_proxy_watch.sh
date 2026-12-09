@@ -1,8 +1,9 @@
-#!/bin/ksh
+#!/bin/sh
 # Started in the background by run_gemmi.sh (ge-proxy-autostart). The proxy
 # starts at boot, before the Wi-Fi station has DNS, and then serves no tiles:
 # once kh.google.com resolves, restart it so it looks the tile server up again.
 
+PATH="${PATH:+${PATH}:}/proc/boot:/bin:/sbin:/usr/sbin:/usr/bin"
 PROXY=/mnt/nav/gemmi/gemmi_proxy
 PROXY_LOG=/mnt/img-cache/gemmi/proxy.log
 TILE_HOST=kh.google.com

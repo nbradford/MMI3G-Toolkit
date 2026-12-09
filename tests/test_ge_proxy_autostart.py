@@ -59,8 +59,8 @@ class UnitStandIn(unittest.TestCase):
             subprocess.run(['sleep', '0.1'])
         self.fail(f'{path.name} is {path.read_text() if path.exists() else None!r}')
 
-    def run_script(self, script, *args):
-        env = {'PATH': f'{self.bin}:/usr/bin:/bin', **QUICK_WAITS}
+    def run_script(self, script, *args, **extra_env):
+        env = {'PATH': f'{self.bin}:/usr/bin:/bin', **QUICK_WAITS, **extra_env}
         return subprocess.run([os.environ.get('MMI_TEST_SHELL', '/bin/sh'), str(script), *args],
                               capture_output=True, text=True, timeout=60, env=env)
 
@@ -106,12 +106,12 @@ class InstallerTests(UnitStandIn):
         self.backup = self.gemmi / 'run_gemmi.sh.pre-autostart'
         self.watcher = self.gemmi / 'gemmi_proxy_watch.sh'
         self.started = self.root / 'started'
-        self.write_exe(self.bin / 'ksh', f'echo "$@" >> {self.started}')
+        self.write_exe(self.bin / 'watch_shell', f'echo "$@" >> {self.started}')
 
     def run_installer(self):
         script = self.root / 'ge_proxy_autostart.sh'
         script.write_text(self.on_unit(INSTALLER_SOURCE))
-        out = self.run_script(script, str(self.sd))
+        out = self.run_script(script, str(self.sd), WATCH_SHELL=str(self.bin / 'watch_shell'))
         return out, (self.sd / 'var' / 'ge-proxy-autostart.log').read_text()
 
     def hook(self):
@@ -123,7 +123,7 @@ class InstallerTests(UnitStandIn):
         self.assertEqual(self.watcher.read_text(), WATCHER_SOURCE.read_text())
         self.assertTrue(self.run_gemmi.read_text().endswith(ORIGINAL_RUN_GEMMI))
         self.assertEqual(len(self.hook()), 2)
-        self.assertIn(f'ksh {self.watcher} > ', self.hook()[1])
+        self.assertIn(f"{self.bin / 'watch_shell'} {self.watcher} > ", self.hook()[1])
         self.assertTrue(all('gemmi_proxy' in line for line in self.hook()), 'ge_restore strips these')
         self.assertEqual(self.backup.read_text(), ORIGINAL_RUN_GEMMI)
         self.wait_for_text(self.started, f'{self.watcher}\n')
