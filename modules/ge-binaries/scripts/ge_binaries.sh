@@ -92,7 +92,7 @@ record_gemmi_state() {
     echo "--- gemmi processes"
     run_bounded "${MMI_COMMAND_BUDGET}" pidin -F "%a %N" 2>&1 | grep -i gemmi
     echo "--- proxy log"
-    tail -40 "${PROXY_LOG}" 2>&1
+    cat "${PROXY_LOG}" 2>&1
 }
 
 make_grab_dir() {
